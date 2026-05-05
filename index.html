@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Keerthichendra Gouni | Fresher · Data Science · Python</title>
+<meta name="description" content="Keerthichendra Gouni - CSE Fresher specializing in Python, Data Science and RPA. Open to job opportunities in Hyderabad/Warangal."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a0a0f;
+  --card:#111118;
+  --card2:#16161f;
+  --green:#22c55e;
+  --blue:#3b82f6;
+  --purple:#a855f7;
+  --yellow:#eab308;
+  --text:#f1f1f8;
+  --sub:#9090b0;
+  --border:#222230;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5vw;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,15,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white);letter-spacing:-0.5px;}
+.logo span{color:var(--blue);}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-right a{color:var(--sub);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.2s;}
+.nav-right a:hover{color:var(--white);}
+.hire-btn{background:var(--blue);color:#fff!important;padding:0.45rem 1.2rem;border-radius:6px;font-weight:600!important;transition:all 0.2s!important;}
+.hire-btn:hover{background:#2563eb;transform:translateY(-1px);box-shadow:0 4px 20px rgba(59,130,246,0.4);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 5vw 0;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;overflow:hidden;}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(100px);animation:blobFloat 10s ease-in-out infinite;}
+.blob1{width:600px;height:600px;background:rgba(59,130,246,0.08);top:-100px;right:-100px;animation-delay:0s;}
+.blob2{width:400px;height:400px;background:rgba(168,85,247,0.06);bottom:0;left:-50px;animation-delay:-5s;}
+@keyframes blobFloat{0%,100%{transform:translate(0,0);}50%{transform:translate(20px,-20px);}}
+
+.hero-inner{display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center;width:100%;position:relative;z-index:1;}
+
+/* AVAILABILITY PILL */
+.avail-pill{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:var(--green);padding:0.4rem 1rem;border-radius:100px;font-size:0.78rem;font-weight:600;margin-bottom:1.5rem;letter-spacing:0.03em;}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:glow 2s ease-in-out infinite;}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.5);}50%{box-shadow:0 0 0 5px rgba(34,197,94,0);}}
+
+.hero-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:700;line-height:1.05;letter-spacing:-2px;color:var(--white);margin-bottom:0.8rem;}
+.hero-name .first{display:block;}
+.hero-name .last{display:block;color:var(--blue);}
+
+.hero-role{font-size:1.1rem;color:var(--sub);font-weight:400;margin-bottom:1.8rem;line-height:1.7;}
+.hero-role strong{color:var(--text);font-weight:600;}
+
+/* QUICK STATS ROW */
+.quick-stats{display:flex;gap:2rem;margin-bottom:2.5rem;flex-wrap:wrap;}
+.qs{text-align:center;}
+.qs-num{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:var(--white);line-height:1;}
+.qs-num span{color:var(--blue);}
+.qs-label{font-size:0.72rem;color:var(--sub);margin-top:0.2rem;letter-spacing:0.05em;text-transform:uppercase;}
+
+.hero-actions{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.btn-main{padding:0.75rem 1.8rem;border-radius:8px;font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-blue:hover{background:#2563eb;box-shadow:0 8px 25px rgba(59,130,246,0.4);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
+
+/* HERO CARD */
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;min-width:280px;position:relative;overflow:hidden;}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--purple));}
+.hc-label{font-size:0.7rem;color:var(--sub);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.2rem;font-weight:600;}
+.hc-row{display:flex;align-items:center;gap:0.8rem;padding:0.7rem 0;border-bottom:1px solid var(--border);}
+.hc-row:last-child{border-bottom:none;}
+.hc-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;}
+.ic-blue{background:rgba(59,130,246,0.15);}
+.ic-green{background:rgba(34,197,94,0.15);}
+.ic-purple{background:rgba(168,85,247,0.15);}
+.ic-yellow{background:rgba(234,179,8,0.15);}
+.hc-text{font-size:0.85rem;color:var(--text);font-weight:500;}
+.hc-text small{display:block;color:var(--sub);font-size:0.72rem;font-weight:400;}
+
+/* SECTION */
+section{padding:6rem 5vw;}
+.sec-eyebrow{font-size:0.72rem;color:var(--blue);letter-spacing:0.18em;text-transform:uppercase;font-weight:600;margin-bottom:0.5rem;}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--white);letter-spacing:-1px;margin-bottom:0.5rem;line-height:1.15;}
+.sec-sub{color:var(--sub);font-size:1rem;max-width:520px;margin-bottom:3rem;line-height:1.7;}
+.divider{border:none;border-top:1px solid var(--border);margin:0 5vw;}
+
+/* SKILLS — RECRUITER VIEW */
+#skills{background:var(--card);}
+.skills-recruiter{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.skill-pill-card{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all 0.25s;cursor:default;}
+.skill-pill-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+.sp-icon{font-size:1.6rem;margin-bottom:0.8rem;}
+.sp-name{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--white);margin-bottom:0.3rem;}
+.sp-level{font-size:0.75rem;color:var(--sub);}
+.sp-bar{height:3px;background:var(--border);border-radius:2px;margin-top:0.8rem;overflow:hidden;}
+.sp-fill{height:100%;border-radius:2px;width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1);}
+.fill-blue{background:var(--blue);}
+.fill-green{background:var(--green);}
+.fill-purple{background:var(--purple);}
+.fill-yellow{background:var(--yellow);}
+
+/* CERTS — TIMELINE STYLE */
+.cert-timeline{display:flex;flex-direction:column;gap:0;max-width:700px;}
+.cert-item{display:flex;gap:1.5rem;position:relative;padding-bottom:1.5rem;}
+.cert-item:last-child{padding-bottom:0;}
+.cert-item:last-child .ct-line{display:none;}
+.ct-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.ct-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--blue);background:var(--bg);flex-shrink:0;margin-top:4px;}
+.ct-line{width:2px;flex:1;background:var(--border);margin-top:4px;}
+.ct-body{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.4rem;flex:1;transition:border-color 0.2s;}
+.ct-body:hover{border-color:rgba(59,130,246,0.3);}
+.ct-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.3rem;gap:1rem;flex-wrap:wrap;}
+.ct-name{font-weight:600;color:var(--white);font-size:0.95rem;}
+.ct-date{font-size:0.72rem;color:var(--blue);font-weight:600;background:rgba(59,130,246,0.1);padding:0.2rem 0.6rem;border-radius:4px;white-space:nowrap;}
+.ct-issuer{font-size:0.8rem;color:var(--sub);}
+
+/* PROJECTS — RECRUITER CARDS */
+.proj-recruiter{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.2rem;}
+.pr-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;transition:all 0.25s;position:relative;overflow:hidden;}
+.pr-card:hover{border-color:rgba(59,130,246,0.3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.pr-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem;}
+.pr-emoji{font-size:2rem;}
+.pr-status{font-size:0.7rem;font-weight:600;padding:0.25rem 0.65rem;border-radius:100px;}
+.status-live{background:rgba(34,197,94,0.12);color:var(--green);border:1px solid rgba(34,197,94,0.2);}
+.status-wip{background:rgba(234,179,8,0.12);color:var(--yellow);border:1px solid rgba(234,179,8,0.2);}
+.pr-title{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:0.5rem;letter-spacing:-0.3px;}
+.pr-desc{color:var(--sub);font-size:0.9rem;line-height:1.7;margin-bottom:1.2rem;}
+.pr-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.4rem;}
+.pr-tag{font-size:0.7rem;color:var(--sub);background:var(--card2);border:1px solid var(--border);padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;}
+.pr-links{display:flex;gap:1rem;}
+.pr-link{font-size:0.82rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:0.3rem;transition:opacity 0.2s;}
+.pr-link:hover{opacity:0.7;}
+.link-blue{color:var(--blue);}
+.link-sub{color:var(--sub);}
+
+/* ABOUT / RECRUITER INFO */
+#about{background:var(--card);}
+.about-recruiter{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.ar-left p{color:var(--sub);font-size:1rem;line-height:1.85;margin-bottom:1rem;}
+.ar-left p strong{color:var(--text);font-weight:600;}
+.looking-for{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:1.2rem 1.4rem;margin-top:1.5rem;}
+.lf-title{font-size:0.72rem;color:var(--blue);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:0.8rem;}
+.lf-item{display:flex;align-items:center;gap:0.6rem;font-size:0.88rem;color:var(--text);margin-bottom:0.5rem;}
+.lf-item::before{content:'✓';color:var(--green);font-weight:700;font-size:0.8rem;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.ig-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:1.1rem;}
+.ig-label{font-size:0.68rem;color:var(--sub);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem;font-weight:600;}
+.ig-val{font-size:0.9rem;color:var(--white);font-weight:500;}
+
+/* CONTACT */
+#contact{text-align:center;position:relative;overflow:hidden;}
+.contact-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.08),transparent);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.contact-inner{position:relative;z-index:1;max-width:560px;margin:0 auto;}
+.contact-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:var(--green);padding:0.4rem 1rem;border-radius:100px;font-size:0.78rem;font-weight:600;margin-bottom:1.5rem;}
+.contact-inner h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--white);letter-spacing:-1.5px;margin-bottom:0.8rem;line-height:1.1;}
+.contact-inner p{color:var(--sub);font-size:1rem;margin-bottom:2.5rem;line-height:1.7;}
+.contact-email-btn{display:inline-flex;align-items:center;gap:0.6rem;background:var(--blue);color:#fff;padding:1rem 2.2rem;border-radius:10px;font-size:1rem;font-weight:600;text-decoration:none;margin-bottom:2rem;transition:all 0.2s;}
+.contact-email-btn:hover{background:#2563eb;box-shadow:0 8px 30px rgba(59,130,246,0.4);transform:translateY(-2px);}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.cl-btn{display:flex;align-items:center;gap:0.5rem;padding:0.6rem 1.3rem;border:1px solid var(--border);border-radius:8px;color:var(--sub);text-decoration:none;font-size:0.85rem;font-weight:500;transition:all 0.2s;}
+.cl-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(59,130,246,0.05);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.8rem 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+footer p{font-size:0.8rem;color:var(--sub);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.8rem;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--white);}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-up.d1{transition-delay:0.1s;}
+.fade-up.d2{transition-delay:0.2s;}
+.fade-up.d3{transition-delay:0.3s;}
+.fade-up.d4{transition-delay:0.4s;}
+
+/* HERO ENTRANCE */
+.hero-text>*{opacity:0;animation:heroIn 0.7s cubic-bezier(0.16,1,0.3,1) forwards;}
+.avail-pill{animation-delay:0.2s!important;}
+.hero-name{animation-delay:0.35s!important;}
+.hero-role{animation-delay:0.5s!important;}
+.quick-stats{animation-delay:0.6s!important;}
+.hero-actions{animation-delay:0.75s!important;}
+.hero-card{opacity:0;animation:heroIn 0.8s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-card{display:none;}
+  .about-recruiter{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .nav-right a:not(.hire-btn){display:none;}
+  .quick-stats{gap:1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Keerth<span>i</span>.dev</div>
+  <div class="nav-right">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact" class="hire-btn">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="avail-pill"><span class="avail-dot"></span> Open to Opportunities · Warangal / Remote</div>
+      <h1 class="hero-name">
+        <span class="first">Keerthichendra</span>
+        <span class="last">Gouni</span>
+      </h1>
+      <p class="hero-role">
+        <strong>CSE Fresher</strong> · Python Developer · Data Science Enthusiast<br/>
+        B.Tech @ Ace Engineering College · CGPA 7.0 · 5× Certified
+      </p>
+      <div class="quick-stats">
+        <div class="qs"><div class="qs-num">5<span>+</span></div><div class="qs-label">Certifications</div></div>
+        <div class="qs"><div class="qs-num">3<span>+</span></div><div class="qs-label">Projects</div></div>
+        <div class="qs"><div class="qs-num">2026</div><div class="qs-label">Graduating</div></div>
+        <div class="qs"><div class="qs-num">0<span>yr</span></div><div class="qs-label">Fresher</div></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-main btn-blue" href="mailto:keerthichendrag123@gmail.com">📧 Hire Me</a>
+        <a class="btn-main btn-ghost" href="https://www.linkedin.com/in/keerthichendra-gouni-1b873932b" target="_blank">LinkedIn</a>
+        <a class="btn-main btn-ghost" href="https://github.com/Chandra738" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- INFO CARD -->
+    <div class="hero-card">
+      <div class="hc-label">Quick Info for Recruiters</div>
+      <div class="hc-row">
+        <div class="hc-icon ic-green">✅</div>
+        <div class="hc-text">Available Immediately<small>Ready to join ASAP</small></div>
+      </div>
+      <div class="hc-row">
+        <div class="hc-icon ic-blue">🎓</div>
+        <div class="hc-text">B.Tech CSE · 2026<small>Ace Engineering College, Warangal</small></div>
+      </div>
+      <div class="hc-row">
+        <div class="hc-icon ic-purple">🐍</div>
+        <div class="hc-text">Python · SQL · RPA<small>Core technical skills</small></div>
+      </div>
+      <div class="hc-row">
+        <div class="hc-icon ic-yellow">📍</div>
+        <div class="hc-text">Warangal, Telangana<small>Open to Hyderabad / Remote</small></div>
+      </div>
+      <div class="hc-row">
+        <div class="hc-icon ic-green">📜</div>
+        <div class="hc-text">5 Certifications<small>Cisco × 4 + UiPath RPA</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-eyebrow">About Me</div>
+  <h2 class="sec-title">Why Hire Me?</h2>
+  <div class="about-recruiter">
+    <div class="ar-left fade-up">
+      <p>I'm <strong>Keerthichendra Gouni</strong>, a final-year Computer Science student from Warangal with a strong foundation in <strong>Python programming, Data Science, and automation</strong>.</p>
+      <p>I've earned <strong>5 certifications</strong> from Cisco Networking Academy and UiPath — covering Python Essentials 1 & 2, Data Science, Networking, and RPA — showing my commitment to continuous learning beyond the classroom.</p>
+      <p>I built <strong>Delton</strong>, a full web platform for product import analysis, working in a team of 4 and delivering it in just 6 days. I thrive under deadlines and love turning ideas into working products.</p>
+      <p>I'm looking for an entry-level role where I can contribute from day one, grow fast, and make a real impact.</p>
+      <div class="looking-for">
+        <div class="lf-title">What I'm Looking For</div>
+        <div class="lf-item">Data Science / Data Analyst roles</div>
+        <div class="lf-item">Python Developer positions</div>
+        <div class="lf-item">IT / Software Fresher openings</div>
+        <div class="lf-item">RPA / Automation opportunities</div>
+      </div>
+    </div>
+    <div class="info-grid fade-up d2">
+      <div class="ig-card">
+        <div class="ig-label">Degree</div>
+        <div class="ig-val">B.Tech CSE</div>
+      </div>
+      <div class="ig-card">
+        <div class="ig-label">CGPA</div>
+        <div class="ig-val">7.0 / 10</div>
+      </div>
+      <div class="ig-card">
+        <div class="ig-label">Location</div>
+        <div class="ig-val">Warangal, TG</div>
+      </div>
+      <div class="ig-card">
+        <div class="ig-label">Relocate?</div>
+        <div class="ig-val">Yes ✓</div>
+      </div>
+      <div class="ig-card">
+        <div class="ig-label">Work Type</div>
+        <div class="ig-val">Any / Remote</div>
+      </div>
+      <div class="ig-card">
+        <div class="ig-label">Notice</div>
+        <div class="ig-val">Immediate</div>
+      </div>
+      <div class="ig-card" style="grid-column:span 2;">
+        <div class="ig-label">Email</div>
+        <div class="ig-val" style="font-size:0.82rem;">keerthichendrag123@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-eyebrow">Technical Skills</div>
+  <h2 class="sec-title">What I Bring to the Table</h2>
+  <p class="sec-sub">Skills I can apply on the job from day one — backed by certifications and real projects.</p>
+  <div class="skills-recruiter">
+    <div class="skill-pill-card fade-up">
+      <div class="sp-icon">🐍</div>
+      <div class="sp-name">Python</div>
+      <div class="sp-level">Certified (Essentials 1 & 2)</div>
+      <div class="sp-bar"><div class="sp-fill fill-blue" data-w="82"></div></div>
+    </div>
+    <div class="skill-pill-card fade-up d1">
+      <div class="sp-icon">📊</div>
+      <div class="sp-name">Data Science</div>
+      <div class="sp-level">Certified — Cisco Academy</div>
+      <div class="sp-bar"><div class="sp-fill fill-purple" data-w="75"></div></div>
+    </div>
+    <div class="skill-pill-card fade-up d2">
+      <div class="sp-icon">🗄️</div>
+      <div class="sp-name">SQL</div>
+      <div class="sp-level">Querying & Data Handling</div>
+      <div class="sp-bar"><div class="sp-fill fill-green" data-w="70"></div></div>
+    </div>
+    <div class="skill-pill-card fade-up d3">
+      <div class="sp-icon">🤖</div>
+      <div class="sp-name">UiPath RPA</div>
+      <div class="sp-level">Certified — RPA Fundamentals</div>
+      <div class="sp-bar"><div class="sp-fill fill-yellow" data-w="72"></div></div>
+    </div>
+    <div class="skill-pill-card fade-up">
+      <div class="sp-icon">🌐</div>
+      <div class="sp-name">Web Dev</div>
+      <div class="sp-level">HTML · CSS · JavaScript</div>
+      <div class="sp-bar"><div class="sp-fill fill-blue" data-w="65"></div></div>
+    </div>
+    <div class="skill-pill-card fade-up d1">
+      <div class="sp-icon">🔒</div>
+      <div class="sp-name">Networking</div>
+      <div class="sp-level">Certified — Cisco Fundamentals</div>
+      <div class="sp-bar"><div class="sp-fill fill-green" data-w="68"></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="sec-eyebrow">Certifications</div>
+  <h2 class="sec-title">Verified Credentials</h2>
+  <p class="sec-sub">All certifications issued by globally recognized platforms — verifiable by employers.</p>
+  <div class="cert-timeline">
+    <div class="cert-item fade-up">
+      <div class="ct-left"><div class="ct-dot"></div><div class="ct-line"></div></div>
+      <div class="ct-body">
+        <div class="ct-top"><span class="ct-name">Data Science Essentials with Python</span><span class="ct-date">May 2026</span></div>
+        <div class="ct-issuer">Cisco Networking Academy · Cert ID: 4e0b5085</div>
+      </div>
+    </div>
+    <div class="cert-item fade-up d1">
+      <div class="ct-left"><div class="ct-dot"></div><div class="ct-line"></div></div>
+      <div class="ct-body">
+        <div class="ct-top"><span class="ct-name">Python Essentials 2</span><span class="ct-date">May 2025</span></div>
+        <div class="ct-issuer">Cisco Networking Academy</div>
+      </div>
+    </div>
+    <div class="cert-item fade-up d2">
+      <div class="ct-left"><div class="ct-dot"></div><div class="ct-line"></div></div>
+      <div class="ct-body">
+        <div class="ct-top"><span class="ct-name">Python Essentials 1</span><span class="ct-date">Apr 2024</span></div>
+        <div class="ct-issuer">Cisco Networking Academy · Cert ID: 8b70bf3a</div>
+      </div>
+    </div>
+    <div class="cert-item fade-up d3">
+      <div class="ct-left"><div class="ct-dot"></div><div class="ct-line"></div></div>
+      <div class="ct-body">
+        <div class="ct-top"><span class="ct-name">Networking Fundamentals</span><span class="ct-date">2023</span></div>
+        <div class="ct-issuer">Cisco Networking Academy</div>
+      </div>
+    </div>
+    <div class="cert-item fade-up">
+      <div class="ct-left"><div class="ct-dot"></div><div class="ct-line"></div></div>
+      <div class="ct-body">
+        <div class="ct-top"><span class="ct-name">RPA Fundamentals</span><span class="ct-date">2023</span></div>
+        <div class="ct-issuer">UiPath · Robotic Process Automation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-eyebrow">Projects</div>
+  <h2 class="sec-title">What I've Built</h2>
+  <p class="sec-sub">Real projects that demonstrate my ability to plan, build, and deliver.</p>
+  <div class="proj-recruiter">
+    <div class="pr-card fade-up">
+      <div class="pr-top">
+        <div class="pr-emoji">🛒</div>
+        <span class="pr-status status-live">Completed</span>
+      </div>
+      <div class="pr-title">Delton — Import Platform</div>
+      <div class="pr-desc">Web platform to facilitate online product imports by analyzing global market trends and identifying high-demand products. Delivered in a 6-day sprint as part of a 4-member team.</div>
+      <div class="pr-tags">
+        <span class="pr-tag">HTML</span><span class="pr-tag">CSS</span><span class="pr-tag">JavaScript</span><span class="pr-tag">Market Analysis</span><span class="pr-tag">Team of 4</span>
+      </div>
+      <div class="pr-links">
+        <a class="pr-link link-blue" href="https://github.com/Chandra738" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+    <div class="pr-card fade-up d1">
+      <div class="pr-top">
+        <div class="pr-emoji">📈</div>
+        <span class="pr-status status-wip">In Progress</span>
+      </div>
+      <div class="pr-title">Data Analysis Project</div>
+      <div class="pr-desc">Applying data science skills from the Cisco certification — exploring real-world datasets, performing EDA, and building visualizations using Python and Pandas.</div>
+      <div class="pr-tags">
+        <span class="pr-tag">Python</span><span class="pr-tag">Pandas</span><span class="pr-tag">Matplotlib</span><span class="pr-tag">Data Science</span>
+      </div>
+      <div class="pr-links">
+        <a class="pr-link link-blue" href="https://github.com/Chandra738" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+    <div class="pr-card fade-up d2">
+      <div class="pr-top">
+        <div class="pr-emoji">🤖</div>
+        <span class="pr-status status-wip">In Progress</span>
+      </div>
+      <div class="pr-title">RPA Automation Bot</div>
+      <div class="pr-desc">Building a UiPath automation bot to eliminate repetitive data-entry tasks — applying skills from the RPA Fundamentals certification to a real-world use case.</div>
+      <div class="pr-tags">
+        <span class="pr-tag">UiPath</span><span class="pr-tag">RPA</span><span class="pr-tag">Automation</span><span class="pr-tag">Python</span>
+      </div>
+      <div class="pr-links">
+        <a class="pr-link link-blue" href="https://github.com/Chandra738" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="contact-badge"><span class="avail-dot"></span> Available for Interviews</div>
+    <h2>Let's Talk.<br/>I'm Ready to Join.</h2>
+    <p>Whether it's a full-time role, internship, or freelance project — I'm open to all opportunities. Reach out and let's connect!</p>
+    <a class="contact-email-btn" href="mailto:keerthichendrag123@gmail.com">📧 keerthichendrag123@gmail.com</a>
+    <div class="contact-links">
+      <a class="cl-btn" href="https://www.linkedin.com/in/keerthichendra-gouni-1b873932b" target="_blank">💼 LinkedIn</a>
+      <a class="cl-btn" href="https://github.com/Chandra738" target="_blank">🐙 GitHub</a>
+      <a class="cl-btn" href="tel:+917386632157">📞 +91 73866 32157</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Keerthichendra Gouni · Warangal, Telangana</p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/keerthichendra-gouni-1b873932b" target="_blank">LinkedIn</a>
+    <a href="https://github.com/Chandra738" target="_blank">GitHub</a>
+    <a href="mailto:keerthichendrag123@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.12});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.borderBottomColor = window.scrollY > 20 ? 'var(--border)' : 'transparent';
+});
+
+// SKILL BARS
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.querySelectorAll('.sp-fill').forEach(b => { b.style.width = b.dataset.w + '%'; });
+    barObs.unobserve(e.target);
+  });
+}, {threshold:0.3});
+document.querySelectorAll('.skills-recruiter').forEach(el => barObs.observe(el));
+</script>
+</body>
+</html>
